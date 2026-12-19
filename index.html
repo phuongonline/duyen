@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duyên Mới</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1014);--ink:light-dark(#2a1520,#f6e9ee);--rose:light-dark(#d6336c,#ff6b9a);--rose-ink:light-dark(#fff,#1a1014);--soft:light-dark(#fdf0f4,#2a1a21);--line:light-dark(#f1d5df,#4a2b38);--mut:light-dark(#7a5864,#c4a3b0);--gold:#e0a100;--ok:light-dark(#127a3e,#5fd18f);--bad:light-dark(#c0262d,#ff7b80)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:76px}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.15;margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+button.pri{background:var(--rose);border-color:var(--rose);color:var(--rose-ink)}
+button.sm{min-height:36px;padding:0 12px;font-size:14px}
+button.ghost{border:0;background:none;padding:0 8px}
+button:disabled{opacity:.5}
+input,select,textarea{min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);width:100%}
+textarea{min-height:90px;resize:vertical}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+.mut{color:var(--mut);font-size:14px}.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.card{background:var(--soft);border-radius:16px;padding:14px;margin:12px 0}
+.top{background:var(--rose);color:var(--rose-ink);padding:12px 0}
+.top .bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top h1{font-size:24px}
+.top button{background:transparent;color:inherit;border-color:currentColor}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60px;text-decoration:none;color:var(--mut);font-size:12px;font-weight:600;gap:2px;position:relative}
+.tabs a.on{color:var(--rose)}
+.tabs svg{width:22px;height:22px}
+.dot{position:absolute;top:8px;right:calc(50% - 18px);background:var(--bad);color:#fff;border-radius:99px;font-size:11px;min-width:18px;padding:0 5px;line-height:18px}
+.av{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--line);flex:none}
+.av.lg{width:96px;height:96px}
+.vip{display:inline-block;background:var(--gold);color:#2a1a00;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;vertical-align:middle}
+.tick{color:#1d9bf0;font-weight:700}
+.post{border-bottom:1px solid var(--line);padding:14px 0}
+.ph{display:flex;gap:10px;align-items:center}
+.ph b{display:block}
+.post img.pi{width:100%;max-height:520px;object-fit:cover;border-radius:12px;margin-top:8px;background:var(--line)}
+.pa{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.cmt{display:flex;gap:8px;margin-top:8px}.cmt .av{width:30px;height:30px}
+.cmt div{background:var(--soft);border-radius:12px;padding:6px 10px;font-size:15px}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pc{background:var(--soft);border-radius:16px;overflow:hidden;cursor:pointer;border:1px solid var(--line);text-align:left;padding:0;font-weight:400}
+.pc img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--line)}
+.pc div{padding:8px 10px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tools select{width:auto;flex:1 1 120px}
+.li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.li .grow{flex:1}
+.msgs{display:flex;flex-direction:column;gap:6px;padding:10px 0;min-height:50vh}
+.m{max-width:80%;padding:8px 12px;border-radius:16px;background:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere}
+.m.me{align-self:flex-end;background:var(--rose);color:var(--rose-ink)}
+.warn{background:#fff3cd;color:#5c4200;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px}
+.send{position:sticky;bottom:76px;display:flex;gap:8px;background:var(--bg);padding:8px 0}
+dialog{border:0;border-radius:18px;padding:18px;max-width:480px;width:calc(100% - 20px);max-height:90vh;overflow:auto;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.qr{background:#fff;border-radius:12px;padding:6px;max-width:260px}.qr img{width:100%;display:block}
+.hero{text-align:center;padding:40px 0}
+.hero p{font-size:17px}
+.gbtn{background:#fff;color:#1f1f1f;border:1px solid #c7c7c7;font-size:17px;min-height:50px;padding:0 20px;display:inline-flex;gap:10px;align-items:center}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}.kv b{color:var(--mut);font-weight:500}
+.prev{width:90px;height:90px;object-fit:cover;border-radius:12px;margin-top:6px;background:var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar"><h1 id="ttl">Duyên Mới</h1><span id="userBox"></span></div></header>
+<div class="wrap"><div id="iab" class="warn" hidden>Bạn đang mở trong Facebook/Zalo nên không đăng nhập Google được. Bấm <b>⋯</b> ở góc trên, chọn <b>Mở bằng trình duyệt</b>.</div><div id="err" class="warn" hidden></div></div>
+<main id="view" class="wrap"></main>
+<nav class="tabs" id="tabs" hidden>
+  <a href="#feed" data-r="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Bảng tin</a>
+  <a href="#people" data-r="people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.4 0 4 1.6 4.5 4.5"/></svg>Tìm người</a>
+  <a href="#invites" data-r="invites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/></svg>Lời mời<span class="dot" id="dotInv" hidden></span></a>
+  <a href="#wallet" data-r="wallet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h2M3 9h18"/></svg>Lượt & VIP</a>
+  <a href="#me" data-r="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Tôi</a>
+</nav>
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc, onSnapshot, collection, query, where, orderBy, limit, startAfter, getDocs, writeBatch, deleteField, serverTimestamp, increment, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const fb = initializeApp({
+  apiKey: "AIzaSyBG7SnjgxJ4kUH-yncRzn4eMxAQYFf-2mA",
+  authDomain: "phuong-online.firebaseapp.com",
+  projectId: "phuong-online",
+  storageBucket: "phuong-online.firebasestorage.app",
+  messagingSenderId: "520019267937",
+  appId: "1:520019267937:web:2bada9c27a6e0afd4e3520"
+});
+const auth = getAuth(fb), db = getFirestore(fb);
+
+// ---------- constants
+const CITIES = ["Hà Nội","TP. Hồ Chí Minh","Hải Phòng","Đà Nẵng","Huế","Cần Thơ","An Giang","Bắc Ninh","Cà Mau","Cao Bằng","Đắk Lắk","Điện Biên","Đồng Nai","Đồng Tháp","Gia Lai","Hà Tĩnh","Hưng Yên","Khánh Hòa","Lai Châu","Lạng Sơn","Lào Cai","Lâm Đồng","Nghệ An","Ninh Bình","Phú Thọ","Quảng Ngãi","Quảng Ninh","Quảng Trị","Sơn La","Tây Ninh","Thái Nguyên","Thanh Hóa","Tuyên Quang","Vĩnh Long"];
+const MARITAL = ["Đã ly hôn","Đang ly thân","Góa","Độc thân"];
+const DEFCFG = {price1:50000,price3:140000,price5:220000,vipPrice:500000,vipMonths:6,bin:'',acc:'',holder:''};
+const BANKS=[["970436","Vietcombank"],["970415","VietinBank"],["970418","BIDV"],["970405","Agribank"],["970407","Techcombank"],["970422","MB Bank"],["970416","ACB"],["970432","VPBank"],["970423","TPBank"],["970403","Sacombank"],["970441","VIB"],["970443","SHB"],["970437","HDBank"],["970448","OCB"],["970426","MSB"],["970440","SeABank"],["970431","Eximbank"],["970449","LPBank"],["546034","CAKE by VPBank"]];
+const $ = i => document.getElementById(i), view = $('view');
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vnd = n => (Number(n)||0).toLocaleString('vi-VN')+'đ';
+const opts = (arr,sel,ph) => (ph?`<option value="">${ph}</option>`:'')+arr.map(v=>`<option${v===sel?' selected':''}>${esc(v)}</option>`).join('');
+const bankOpts = sel => '<option value="">— Chọn ngân hàng —</option>'+BANKS.map(([b,n])=>`<option value="${b}"${b===sel?' selected':''}>${esc(n)}</option>`).join('');
+const age = y => y ? new Date().getFullYear()-y : '';
+const ts = t => t?.toDate ? t.toDate() : (t instanceof Date ? t : null);
+function ago(t){const d=ts(t);if(!d)return 'vừa xong';const s=(Date.now()-d)/1000;if(s<60)return 'vừa xong';if(s<3600)return Math.floor(s/60)+' phút';if(s<86400)return Math.floor(s/3600)+' giờ';if(s<604800)return Math.floor(s/86400)+' ngày';return d.toLocaleDateString('vi-VN')}
+// che số điện thoại / số tài khoản trong nội dung công khai
+const maskNums = t => esc(t).replace(/(\d[\d .-]{7,}\d)/g, m => m.replace(/\d/g,'•'));
+const SCAM = /(chuyển khoản|chuyen khoan|số tài khoản|so tai khoan|\bstk\b|vay tiền|vay tien|cho vay|\bvay\b|mượn tiền|muon tien|đầu tư|dau tu|crypto|coin|sàn giao dịch|usdt|nạp tiền|nap tien|\d{9,})/i;
+const isIAB = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Zalo|Line\//i.test(navigator.userAgent);
+$('iab').hidden=!isIAB;
+function showErr(e){const m=e?.code==='permission-denied'?'Bạn chưa có quyền làm việc này (hồ sơ có thể chưa được duyệt).':(e?.message||String(e));$('err').textContent='Lỗi: '+m;$('err').hidden=false;setTimeout(()=>$('err').hidden=true,7000)}
+const qrUrl=(bin,acc,amt,info,holder)=>bin&&acc?`https://img.vietqr.io/image/${encodeURIComponent(bin)}-${encodeURIComponent(acc)}-compact2.png?amount=${Math.round(amt)}&addInfo=${encodeURIComponent(info)}&accountName=${encodeURIComponent(holder||'')}`:'';
+const AV = p => p?.avatar || 'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#f1d5df"/><circle cx="20" cy="15" r="7" fill="#d6336c" opacity=".5"/><path d="M6 38c2-9 8-13 14-13s12 4 14 13" fill="#d6336c" opacity=".5"/></svg>');
+const isVip = p => { const d=ts(p?.vipUntil); return !!d && d>new Date(); };
+const badge = p => (isVip(p)?' <span class="vip">VIP</span>':'')+(p?.verified?' <span class="tick" title="Đã xác minh">✓</span>':'');
+
+// nén ảnh trước khi lưu (ảnh lưu thẳng trong cơ sở dữ liệu)
+function shrink(file,max,q){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);res(c.toDataURL('image/jpeg',q))};img.onerror=()=>rej(new Error('Không đọc được ảnh'));img.src=URL.createObjectURL(file)})}
+
+// ---------- state
+let me=null, myProf=null, myPriv=null, myContact=null, wallet=null, cfg={...DEFCFG}, ownerUid, isAdmin=false;
+let profLoaded=false, profs=new Map(), invIn=[], invOut=[], unsubs=[], chatUnsub=null, route='';
+const profOf = uid => profs.get(uid);
+
+// ---------- auth
+async function login(){try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){if(e.code==='auth/popup-blocked')return signInWithRedirect(auth,new GoogleAuthProvider());if(e.code==='auth/disallowed-useragent'||isIAB){$('iab').hidden=false;return}if(!/popup-closed|cancelled-popup/.test(e.code))showErr(e)}}
+getRedirectResult(auth).catch(()=>{});
+onAuthStateChanged(auth,async u=>{
+  me=u;unsubs.forEach(f=>f());unsubs=[];myProf=myPriv=wallet=null;profLoaded=false;profs=new Map();invIn=[];invOut=[];
+  $('tabs').hidden=!u;
+  $('userBox').innerHTML=u?'<button class="sm" id="btnOut">Đăng xuất</button>':'';
+  if(!u){route='';return renderLogin()}
+  $('btnOut').onclick=()=>signOut(auth);
+  const S=(ref,fn)=>unsubs.push(onSnapshot(ref,fn,e=>{console.warn(e);}));
+  S(doc(db,'dm_config','main'),s=>{cfg={...DEFCFG,...(s.exists()?s.data():{})};render()});
+  S(doc(db,'config','owner'),s=>{ownerUid=s.exists()?s.data().uid:null;isAdmin=ownerUid===u.uid;render()});
+  S(doc(db,'dm_profiles',u.uid),s=>{myProf=s.exists()?s.data():null;const first=!profLoaded;profLoaded=true;first?go():render()});
+  S(doc(db,'dm_private',u.uid),s=>{myPriv=s.exists()?s.data():null});
+  S(doc(db,'dm_contact',u.uid),s=>{myContact=s.exists()?s.data():null});
+  S(doc(db,'dm_wallets',u.uid),async s=>{if(!s.exists()){try{await setDoc(doc(db,'dm_wallets',u.uid),{credits:0})}catch(e){}}else{wallet=s.data();render()}});
+  S(query(collection(db,'dm_profiles'),where('status','==','active'),limit(300)),s=>{s.docChanges().forEach(c=>{if(c.type==='removed')profs.delete(c.doc.id);else profs.set(c.doc.id,c.doc.data())});render()});
+  S(query(collection(db,'dm_invites'),where('to','==',u.uid)),s=>{invIn=s.docs.map(d=>({id:d.id,...d.data()}));render()});
+  S(query(collection(db,'dm_invites'),where('from','==',u.uid)),s=>{invOut=s.docs.map(d=>({id:d.id,...d.data()}));render()});
+  route='';go();
+});
+
+// ---------- routing
+function go(){
+  if(!me)return;
+  const h=location.hash.slice(1)||'feed';
+  if(chatUnsub&&!h.startsWith('chat/')){chatUnsub();chatUnsub=null}
+  route=h;view.innerHTML='';scrollTo(0,0);
+  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',h===a.dataset.r||(h.startsWith('chat/')&&a.dataset.r==='invites')||(h==='admin'&&a.dataset.r==='me')));
+  render(true);
+}
+addEventListener('hashchange',go);
+
+function render(full){
+  if(!me)return;
+  const pend=invIn.filter(i=>i.status==='pending').length;$('dotInv').hidden=!pend;$('dotInv').textContent=pend;
+  if(!full&&!['people','invites','wallet','admin','feed','me'].includes(route.split('/')[0]))return;
+  const r=route.split('/')[0];
+  if(!profLoaded){view.innerHTML='<p class="mut" style="margin-top:20px">Đang tải…</p>';return}
+  if(!myProf&&r!=='me'&&r!=='admin'){location.hash='#me';return}
+  if(r==='people')return renderPeople(full);
+  if(r==='invites')return renderInvites();
+  if(r==='wallet')return renderWallet(full);
+  if(r==='me')return renderMe(full);
+  if(r==='admin')return renderAdmin(full);
+  if(r==='chat')return full&&renderChat(route.split('/')[1]);
+  return renderFeed(full);
+}
+
+function renderLogin(){
+  view.innerHTML=`<div class="hero"><h2 style="font-size:30px">Bắt đầu lại, nghiêm túc và an toàn</h2>
+  <p>Nơi tìm hiểu dành cho người từng đổ vỡ hôn nhân. Mọi hồ sơ đều được Bà Nguyệt xác minh người thật. Thông tin của bạn chỉ mở khi cả hai đồng ý tìm hiểu.</p>
+  <p><button class="gbtn" id="btnIn"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2 5.1-4.4 6.7v5.6h7.1c4.2-3.8 6.5-9.5 6.5-16.3z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.6c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7C8.1 41 15.5 46 24 46z"/><path fill="#FBBC05" d="M11.8 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.5C3 17.1 2 20.4 2 24s1 6.9 2.5 9.9l7.3-5.7z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.5 2 8.1 7 4.5 14.1l7.3 5.7c1.7-5.2 6.5-9 12.2-9z"/></svg>Đăng nhập bằng Google</button></p>
+  <p class="mut">Chỉ dành cho người từ 18 tuổi.</p></div>`;
+  $('btnIn').onclick=login;
+}
+
+const active = () => myProf?.status==='active';
+function needActive(){if(active())return true;openDlg(`<h3>Hồ sơ đang chờ duyệt</h3><p>Bà Nguyệt cần xác minh hồ sơ của bạn trước khi bạn có thể đăng bài, gửi lời mời hay nhắn tin. Thường mất không quá 24 giờ.</p><p style="text-align:right"><button class="pri" data-close>Đã hiểu</button></p>`);return false}
+
+// ---------- dialog
+function openDlg(html){$('dlgBody').innerHTML=html;$('dlg').showModal();$('dlgBody').querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$('dlg').close())}
+
+// ---------- profile modal
+function showProfile(uid){
+  const p=uid===me.uid?myProf:profOf(uid);if(!p)return;
+  const out=invOut.find(i=>i.to===uid),inn=invIn.find(i=>i.from===uid);
+  const acc=[out,inn].find(i=>i&&i.status==='accepted');
+  let act='';
+  if(uid===me.uid)act='<p class="mut">Đây là hồ sơ của bạn.</p>';
+  else if(acc)act=`<p><a href="#chat/${esc(acc.id)}"><button class="pri" data-close>Nhắn tin</button></a></p>`;
+  else if(out)act=`<p class="mut">Bạn đã gửi lời mời: ${out.status==='pending'?'đang chờ trả lời':out.status==='declined'?'đã bị từ chối':''}.</p>`;
+  else if(inn&&inn.status==='pending')act=`<p>Người này đã gửi lời mời cho bạn. <a href="#invites" data-close>Xem lời mời</a></p>`;
+  else act=`<p><button class="pri" id="btnInvite">Gửi lời mời tìm hiểu (1 lượt)</button></p><p class="mut">Bạn còn ${wallet?.credits||0} lượt. Nếu người ấy từ chối hoặc không trả lời sau 3 ngày, bạn được hoàn lượt.</p>`;
+  openDlg(`<div style="text-align:center"><img class="av lg" src="${esc(AV(p))}" alt=""><h3 style="margin-top:8px">${esc(p.nick)}${badge(p)}</h3><p class="mut">${p.gender==='Nam'?'Nam':'Nữ'} · ${age(p.birthYear)} tuổi · ${esc(p.city)}${p.area?' · '+esc(p.area):''}</p><p style="font-size:17px">“${esc(p.slogan||'')}”</p></div>
+  <div id="privBox"></div>${act}<p style="text-align:right"><button data-close>Đóng</button></p>`);
+  if(acc||uid===me.uid||isAdmin)getDoc(doc(db,'dm_private',uid)).then(s=>{if(!s.exists())return;const v=s.data();$('privBox').innerHTML=`<div class="card"><div class="kv"><b>Tên</b><span>${esc(v.name)}</span><b>Nghề nghiệp</b><span>${esc(v.job)}</span><b>Hôn nhân</b><span>${esc(v.marital)}</span><b>Con cái</b><span>${esc(v.kids)}</span>${v.bio?`<b>Giới thiệu</b><span>${esc(v.bio)}</span>`:''}</div></div>`}).catch(()=>{});
+  else $('privBox').innerHTML='<div class="card mut">Tên, nghề nghiệp, tình trạng hôn nhân và con cái sẽ hiện khi hai bạn đồng ý tìm hiểu.</div>';
+  $('btnInvite')&&($('btnInvite').onclick=()=>sendInvite(uid));
+}
+
+async function sendInvite(to){
+  if(!needActive())return;
+  if((wallet?.credits||0)<1){$('dlg').close();location.hash='#wallet';return}
+  const p=profOf(to);if(isVip(p)&&!isVip(myProf)){showErr({message:'Chỉ thành viên VIP mới gửi lời mời cho thành viên VIP.'});return}
+  const id=me.uid+'_'+to,b=writeBatch(db);
+  b.set(doc(db,'dm_invites',id),{from:me.uid,to,status:'pending',at:serverTimestamp()});
+  b.update(doc(db,'dm_wallets',me.uid),{credits:increment(-1),op:id});
+  try{await b.commit();openDlg(`<h3>Đã gửi lời mời</h3><p>Khi ${esc(p.nick)} đồng ý, hai bạn sẽ thấy thông tin của nhau và nhắn tin được 7 ngày.</p><p style="text-align:right"><button class="pri" data-close>Đóng</button></p>`)}catch(e){showErr(e)}
+}
+
+// ---------- feed
+let feedPosts=[],feedLast=null,feedFlt='all';
+async function loadFeed(more){
+  let q=query(collection(db,'dm_posts'),orderBy('at','desc'),limit(20));
+  if(more&&feedLast)q=query(collection(db,'dm_posts'),orderBy('at','desc'),startAfter(feedLast),limit(20));
+  const s=await getDocs(q);feedLast=s.docs[s.docs.length-1]||feedLast;
+  const arr=s.docs.map(d=>({id:d.id,...d.data()}));feedPosts=more?feedPosts.concat(arr):arr;
+  $('moreBtn').hidden=s.docs.length<20;drawFeed();
+}
+function renderFeed(full){
+  $('ttl').textContent='Bảng tin';
+  if(!full&&$('feedList')){drawFeed();return}
+  view.innerHTML=`${myProf&&!active()?'<div class="warn">Hồ sơ của bạn đang chờ Bà Nguyệt duyệt. Bạn xem được bảng tin, nhưng chưa đăng bài hay gửi lời mời được.</div>':''}
+  <div class="card"><textarea id="pText" placeholder="Bạn đang nghĩ gì? Chia sẻ một chút về mình…" maxlength="3000"></textarea>
+  <img id="pPrev" class="prev" hidden alt="Ảnh đính kèm"><div class="tools" style="margin-bottom:0"><label class="mut" style="margin:0;display:flex;align-items:center;gap:6px"><input type="file" id="pImg" accept="image/*" style="width:auto;min-height:0;border:0;padding:0"></label><button class="pri" id="pSend">Đăng</button></div>
+  <p class="mut" style="margin:6px 0 0">Không đăng số điện thoại, số tài khoản hay địa chỉ nhà. App sẽ tự che các dãy số.</p></div>
+  <div class="tools"><select id="fFlt" aria-label="Lọc bảng tin"><option value="all">Tất cả</option><option value="city">Cùng thành phố với tôi</option><option value="vip">Chỉ VIP</option></select></div>
+  <div id="feedList"><p class="mut">Đang tải…</p></div><p style="text-align:center"><button id="moreBtn" hidden>Xem thêm</button></p>`;
+  let img=null;
+  $('pImg').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{img=await shrink(f,900,.6);$('pPrev').src=img;$('pPrev').hidden=false}catch(err){showErr(err)}};
+  $('pSend').onclick=async()=>{if(!needActive())return;const t=$('pText').value.trim();if(!t&&!img)return;$('pSend').disabled=true;
+    try{await addDoc(collection(db,'dm_posts'),{uid:me.uid,text:t,img:img||null,city:myProf.city,at:serverTimestamp(),likes:{},reports:{}});$('pText').value='';img=null;$('pPrev').hidden=true;$('pImg').value='';await loadFeed()}catch(e){showErr(e)}$('pSend').disabled=false};
+  $('fFlt').value=feedFlt;$('fFlt').onchange=e=>{feedFlt=e.target.value;drawFeed()};
+  $('moreBtn').onclick=()=>loadFeed(true);
+  $('feedList').onclick=onFeedClick;
+  loadFeed().catch(showErr);
+}
+function drawFeed(){
+  const L=$('feedList');if(!L)return;
+  const list=feedPosts.filter(p=>{const a=profOf(p.uid)||(p.uid===me.uid?myProf:null);if(!a)return false;const rep=Object.keys(p.reports||{}).length;if(rep>=3&&!isAdmin)return false;if(feedFlt==='city'&&p.city!==myProf?.city)return false;if(feedFlt==='vip'&&!isVip(a))return false;return true});
+  L.innerHTML=list.map(p=>{const a=profOf(p.uid)||myProf,lk=Object.keys(p.likes||{}).length,mine=!!p.likes?.[me.uid],rep=Object.keys(p.reports||{}).length;
+    return `<article class="post" data-id="${esc(p.id)}"><div class="ph"><img class="av" src="${esc(AV(a))}" alt="" data-u="${esc(p.uid)}"><div><b data-u="${esc(p.uid)}">${esc(a.nick)}${badge(a)}</b><span class="mut">${esc(p.city)} · ${ago(p.at)}</span></div></div>
+    ${isAdmin&&rep>=3?'<div class="warn">Bài bị '+rep+' người báo cáo, đang ẩn với mọi người.</div>':''}
+    ${p.text?`<p style="white-space:pre-wrap;margin:8px 0 0">${maskNums(p.text)}</p>`:''}${p.img?`<img class="pi" src="${esc(p.img)}" alt="Ảnh trong bài" loading="lazy">`:''}
+    <div class="pa"><button class="sm" data-like>${mine?'♥':'♡'} ${lk||''} Thích</button><button class="sm" data-cm>Bình luận</button>${p.uid===me.uid||isAdmin?'<button class="sm" data-del>Xoá</button>':`<button class="sm ghost mut" data-rep>${p.reports?.[me.uid]?'Đã báo cáo':'Báo cáo'}</button>`}</div><div data-cmts hidden></div></article>`}).join('')||'<p class="mut">Chưa có bài viết nào. Hãy là người đầu tiên chia sẻ!</p>';
+}
+async function onFeedClick(e){
+  const art=e.target.closest('.post');if(!art)return;const id=art.dataset.id,p=feedPosts.find(x=>x.id===id);
+  const u=e.target.closest('[data-u]');if(u)return showProfile(u.dataset.u);
+  const ref=doc(db,'dm_posts',id);
+  try{
+    if(e.target.closest('[data-like]')){const on=!p.likes?.[me.uid];await updateDoc(ref,{['likes.'+me.uid]:on?true:deleteField()});p.likes={...(p.likes||{})};if(on)p.likes[me.uid]=true;else delete p.likes[me.uid];drawFeed()}
+    if(e.target.closest('[data-rep]')){if(p.reports?.[me.uid])return;openDlg(`<h3>Báo cáo bài viết?</h3><p>Bài có nội dung lừa đảo, khiêu dâm, xúc phạm hay quảng cáo. Bài bị 3 người báo cáo sẽ tự ẩn chờ Bà Nguyệt xem lại.</p><p style="text-align:right;display:flex;gap:8px;justify-content:flex-end"><button data-close>Thôi</button><button class="pri" id="okRep">Báo cáo</button></p>`);$('okRep').onclick=async()=>{try{await updateDoc(ref,{['reports.'+me.uid]:true});p.reports={...(p.reports||{}),[me.uid]:true};drawFeed();$('dlg').close()}catch(err){showErr(err)}}}
+    if(e.target.closest('[data-del]')){openDlg(`<h3>Xoá bài viết?</h3><p style="text-align:right;display:flex;gap:8px;justify-content:flex-end"><button data-close>Thôi</button><button class="pri" id="okDel">Xoá</button></p>`);$('okDel').onclick=async()=>{try{await deleteDoc(ref);feedPosts=feedPosts.filter(x=>x.id!==id);drawFeed();$('dlg').close()}catch(err){showErr(err)}}}
+    if(e.target.closest('[data-cm]')){const box=art.querySelector('[data-cmts]');box.hidden=!box.hidden;if(!box.hidden)loadCmts(id,box)}
+  }catch(err){showErr(err)}
+}
+async function loadCmts(id,box){
+  box.innerHTML='<p class="mut">Đang tải…</p>';
+  const s=await getDocs(query(collection(db,'dm_posts',id,'cmts'),orderBy('at','asc'),limit(100)));
+  box.innerHTML=s.docs.map(d=>{const c=d.data(),a=profOf(c.uid)||(c.uid===me.uid?myProf:{nick:'Thành viên'});return `<div class="cmt"><img class="av" src="${esc(AV(a))}" alt=""><div><b>${esc(a.nick)}</b> ${maskNums(c.text)}</div></div>`}).join('')+
+   `<div class="send" style="position:static"><input placeholder="Viết bình luận…" maxlength="1000" aria-label="Bình luận"><button class="pri sm">Gửi</button></div>`;
+  const inp=box.querySelector('input'),btn=box.querySelector('button.pri');
+  btn.onclick=async()=>{if(!needActive())return;const t=inp.value.trim();if(!t)return;btn.disabled=true;try{await addDoc(collection(db,'dm_posts',id,'cmts'),{uid:me.uid,text:t,at:serverTimestamp()});await loadCmts(id,box)}catch(e){showErr(e)}btn.disabled=false};
+}
+
+// ---------- people
+let pf={city:'',gender:'',min:'',max:'',vip:false};
+function renderPeople(full){
+  $('ttl').textContent='Tìm người';
+  if(full||!$('pList')){
+    if(!pf.city&&myProf)pf.city='near';
+    if(!pf.gender&&myProf)pf.gender=myProf.gender==='Nam'?'Nữ':'Nam';
+    view.innerHTML=`<div class="tools"><select id="fCity" aria-label="Khu vực"><option value="near">Gần tôi</option><option value="">Mọi tỉnh thành</option>${opts(CITIES)}</select>
+    <select id="fGender" aria-label="Giới tính"><option value="">Nam & Nữ</option><option>Nam</option><option>Nữ</option></select></div>
+    <div class="tools"><input id="fMin" type="number" inputmode="numeric" placeholder="Tuổi từ" style="flex:1"><input id="fMax" type="number" inputmode="numeric" placeholder="đến" style="flex:1"><button id="fVip" class="sm">${pf.vip?'★ Phòng VIP':'☆ Phòng VIP'}</button></div>
+    <div id="vipNote"></div><div class="people" id="pList"></div>`;
+    $('fCity').value=pf.city;$('fGender').value=pf.gender;$('fMin').value=pf.min;$('fMax').value=pf.max;
+    $('fCity').onchange=e=>{pf.city=e.target.value;drawPeople()};$('fGender').onchange=e=>{pf.gender=e.target.value;drawPeople()};
+    $('fMin').oninput=e=>{pf.min=e.target.value;drawPeople()};$('fMax').oninput=e=>{pf.max=e.target.value;drawPeople()};
+    $('fVip').onclick=()=>{pf.vip=!pf.vip;$('fVip').textContent=pf.vip?'★ Phòng VIP':'☆ Phòng VIP';drawPeople()};
+    $('pList').onclick=e=>{const c=e.target.closest('[data-u]');if(c)showProfile(c.dataset.u)};
+  }
+  drawPeople();
+}
+function drawPeople(){
+  const L=$('pList');if(!L)return;
+  $('vipNote').innerHTML=pf.vip?(isVip(myProf)?'<p class="mut">Phòng VIP: chỉ thành viên VIP đã xác minh.</p>':`<div class="card"><b>Phòng VIP</b><p>Thành viên VIP đã xác minh danh tính và thu nhập. Chỉ VIP mới gửi lời mời được cho VIP.</p><a href="#wallet"><button class="pri">Trở thành VIP · ${vnd(cfg.vipPrice)}</button></a></div>`):'';
+  let list=[...profs.entries()].filter(([u,p])=>u!==me.uid);
+  if(pf.gender)list=list.filter(([,p])=>p.gender===pf.gender);
+  if(pf.min)list=list.filter(([,p])=>age(p.birthYear)>=+pf.min);if(pf.max)list=list.filter(([,p])=>age(p.birthYear)<=+pf.max);
+  if(pf.vip)list=list.filter(([,p])=>isVip(p));
+  if(pf.city==='near'){const score=p=>p.city!==myProf?.city?2:(p.area&&myProf?.area&&p.area.toLowerCase()===myProf.area.toLowerCase()?0:1);list.sort((a,b)=>score(a[1])-score(b[1]))}
+  else if(pf.city)list=list.filter(([,p])=>p.city===pf.city);
+  L.innerHTML=list.map(([u,p])=>`<button class="pc" data-u="${esc(u)}"><img src="${esc(AV(p))}" alt="" loading="lazy"><div><b>${esc(p.nick)}${badge(p)}</b><br><span class="mut">${age(p.birthYear)} tuổi · ${esc(p.city)}</span><br><span style="font-size:14px">${esc((p.slogan||'').slice(0,60))}</span></div></button>`).join('')||'<p class="mut">Chưa có ai phù hợp bộ lọc. Thử nới rộng khu vực hoặc độ tuổi.</p>';
+}
+
+// ---------- invites
+const chatEnd = i => { const a=ts(i.acceptedAt); return a? new Date(a.getTime()+7*86400000*(1+(i.ext||0))) : null; };
+function renderInvites(){
+  $('ttl').textContent='Lời mời & tin nhắn';
+  const row=(i,uid,extra)=>{const p=profOf(uid)||{nick:'Thành viên'};return `<div class="li"><img class="av" src="${esc(AV(p))}" alt="" data-u="${esc(uid)}"><div class="grow"><b data-u="${esc(uid)}">${esc(p.nick)}${badge(p)}</b><br><span class="mut">${esc(p.city||'')} · ${ago(i.at)}</span></div>${extra}</div>`};
+  const pin=invIn.filter(i=>i.status==='pending');
+  const matched=[...invIn,...invOut].filter(i=>i.status==='accepted').sort((a,b)=>(ts(b.acceptedAt)||0)-(ts(a.acceptedAt)||0));
+  const sent=invOut.filter(i=>i.status!=='accepted');
+  view.innerHTML=`<h2 style="margin-top:14px">Lời mời đến (${pin.length})</h2>${pin.map(i=>row(i,i.from,`<button class="sm pri" data-acc="${esc(i.id)}">Đồng ý</button><button class="sm" data-dec="${esc(i.id)}">Từ chối</button>`)).join('')||'<p class="mut">Chưa có lời mời mới.</p>'}
+  <h2 style="margin-top:20px">Đang tìm hiểu</h2>${matched.map(i=>{const other=i.from===me.uid?i.to:i.from,end=chatEnd(i),live=end&&end>new Date();return row(i,other,`<a href="#chat/${esc(i.id)}"><button class="sm ${live?'pri':''}">${live?'Nhắn tin':'Đã hết hạn'}</button></a>`)}).join('')||'<p class="mut">Khi ai đó đồng ý lời mời, hai bạn sẽ nhắn tin ở đây.</p>'}
+  <h2 style="margin-top:20px">Lời mời đã gửi</h2>${sent.map(i=>{const old=ts(i.at)&&Date.now()-ts(i.at)>3*86400000,can=!i.refunded&&(i.status==='declined'||(i.status==='pending'&&old));
+    return row(i,i.to,`<span class="mut" style="text-align:right">${i.status==='pending'?'Đang chờ':'Đã từ chối'}${i.refunded?'<br>Đã hoàn lượt':''}</span>${can?`<button class="sm" data-ref="${esc(i.id)}">Nhận lại lượt</button>`:''}`)}).join('')||'<p class="mut">Bạn chưa gửi lời mời nào.</p>'}`;
+  view.onclick=async e=>{const t=e.target.closest('button,[data-u]');if(!t)return;
+    if(t.dataset.u)return showProfile(t.dataset.u);
+    try{
+      if(t.dataset.acc){if(!needActive())return;await updateDoc(doc(db,'dm_invites',t.dataset.acc),{status:'accepted',acceptedAt:serverTimestamp(),ext:0});location.hash='#chat/'+t.dataset.acc}
+      if(t.dataset.dec)await updateDoc(doc(db,'dm_invites',t.dataset.dec),{status:'declined'});
+      if(t.dataset.ref){const b=writeBatch(db);b.update(doc(db,'dm_invites',t.dataset.ref),{refunded:true});b.update(doc(db,'dm_wallets',me.uid),{credits:increment(1),op:t.dataset.ref});await b.commit()}
+    }catch(err){showErr(err)}};
+}
+
+// ---------- chat
+function renderChat(id){
+  const inv=[...invIn,...invOut].find(i=>i.id===id);
+  if(!inv||inv.status!=='accepted'){view.innerHTML='<p class="mut" style="margin-top:20px">Cuộc trò chuyện chưa mở.</p>';return}
+  const other=inv.from===me.uid?inv.to:inv.from,p=profOf(other)||{nick:'Thành viên'};
+  $('ttl').textContent=p.nick;
+  const end=chatEnd(inv),live=end&&end>new Date();
+  view.innerHTML=`<div class="li"><img class="av" src="${esc(AV(p))}" alt="" data-u="${esc(other)}"><div class="grow"><b data-u="${esc(other)}">${esc(p.nick)}${badge(p)}</b><br><span class="mut">${live?'Còn '+Math.ceil((end-new Date())/86400000)+' ngày nhắn tin':'Đã hết 7 ngày nhắn tin'}</span></div><button class="sm" id="btnExt">Gia hạn 7 ngày (1 lượt)</button></div>
+  <div class="warn">Không chuyển tiền, cho vay hay đầu tư theo lời người mới quen. Nếu thấy dấu hiệu lừa đảo, hãy báo cho Bà Nguyệt.</div>
+  <div class="msgs" id="msgs"></div>${live?'<div class="send"><input id="mIn" placeholder="Nhập tin nhắn…" maxlength="2000" aria-label="Tin nhắn"><button class="pri" id="mSend">Gửi</button></div>':'<p class="mut">Gia hạn để tiếp tục trò chuyện, hoặc hai bạn tự trao đổi liên lạc riêng.</p>'}`;
+  view.onclick=e=>{const u=e.target.closest('[data-u]');if(u)showProfile(u.dataset.u)};
+  $('btnExt').onclick=async()=>{if((wallet?.credits||0)<1){location.hash='#wallet';return}const b=writeBatch(db);b.update(doc(db,'dm_invites',id),{ext:increment(1)});b.update(doc(db,'dm_wallets',me.uid),{credits:increment(-1),op:id});try{await b.commit();go()}catch(e){showErr(e)}};
+  if(chatUnsub)chatUnsub();
+  chatUnsub=onSnapshot(query(collection(db,'dm_chats',id,'msgs'),orderBy('at','asc'),limit(500)),s=>{
+    const M=$('msgs');if(!M)return;
+    M.innerHTML=s.docs.map(d=>{const m=d.data(),mine=m.from===me.uid;return (!mine&&SCAM.test(m.text)?'<div class="warn">Tin nhắn dưới đây nhắc đến tiền, tài khoản hoặc đầu tư. Hãy cẩn thận!</div>':'')+`<div class="m${mine?' me':''}">${esc(m.text)}</div>`}).join('')||'<p class="mut">Hãy chào nhau một câu nhé.</p>';
+    try{M.lastElementChild?.scrollIntoView({block:'end'})}catch(e){}
+  },showErr);
+  const send=async()=>{const t=$('mIn').value.trim();if(!t)return;
+    if(SCAM.test(t)){openDlg(`<h3>Nhắc nhở an toàn</h3><p>Tin nhắn của bạn có nhắc đến tiền, số tài khoản hoặc đầu tư. Bà Nguyệt khuyên không trao đổi tiền bạc với người mới quen qua app.</p><p style="text-align:right;display:flex;gap:8px;justify-content:flex-end"><button data-close>Sửa lại</button><button class="pri" id="okSend">Vẫn gửi</button></p>`);$('okSend').onclick=()=>{$('dlg').close();doSend(t)};return}
+    doSend(t)};
+  const doSend=async t=>{$('mIn').value='';try{await addDoc(collection(db,'dm_chats',id,'msgs'),{from:me.uid,text:t,at:serverTimestamp()})}catch(e){showErr(e)}};
+  $('mSend')&&($('mSend').onclick=send);$('mIn')&&$('mIn').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+}
+
+// ---------- wallet
+function renderWallet(full){
+  $('ttl').textContent='Lượt & VIP';
+  const packs=[[1,cfg.price1],[3,cfg.price3],[5,cfg.price5]];
+  view.innerHTML=`<div class="card"><h2>${wallet?.credits||0} lượt</h2><p class="mut">Mỗi lượt dùng để gửi 1 lời mời tìm hiểu, hoặc gia hạn 7 ngày nhắn tin.</p>
+  <div class="tools">${packs.map(([n,p])=>`<button class="pri" data-buy="c${n}" data-amt="${p}">${n} lượt · ${vnd(p)}</button>`).join('')}</div></div>
+  <div class="card"><h2>VIP ${isVip(myProf)?'<span class="vip">Đang là VIP đến '+ts(myProf.vipUntil).toLocaleDateString('vi-VN')+'</span>':''}</h2>
+  <p>Huy hiệu VIP, vào Phòng VIP và mời các thành viên VIP. Bà Nguyệt sẽ liên hệ xác minh thu nhập (từ 30 triệu/tháng) trước khi kích hoạt. Thời hạn ${cfg.vipMonths} tháng.</p>
+  <button class="pri" data-buy="vip" data-amt="${cfg.vipPrice}">Đăng ký VIP · ${vnd(cfg.vipPrice)}</button></div>
+  <h3 style="margin-top:16px">Đơn nạp của bạn</h3><div id="orders"><p class="mut">Đang tải…</p></div>`;
+  view.onclick=async e=>{const b=e.target.closest('[data-buy]');if(!b)return;if(!needActive())return;
+    const code='DM'+Math.random().toString(36).slice(2,8).toUpperCase(),amt=+b.dataset.amt;
+    try{await addDoc(collection(db,'dm_orders'),{uid:me.uid,type:b.dataset.buy,amount:amt,code,status:'pending',at:serverTimestamp()});showPay(code,amt);loadOrders()}catch(err){showErr(err)}};
+  loadOrders();
+}
+function showPay(code,amt){const u=qrUrl(cfg.bin,cfg.acc,amt,code,cfg.holder);
+  openDlg(`<h3>Chuyển khoản ${vnd(amt)}</h3><p>Quét mã QR bằng app ngân hàng. <b>Giữ nguyên nội dung chuyển khoản: ${esc(code)}</b> để Bà Nguyệt cộng đúng cho bạn.</p>${u?`<div class="qr"><img src="${esc(u)}" alt="Mã QR chuyển khoản"></div>`:'<p class="bad">Bà Nguyệt chưa cài tài khoản nhận tiền.</p>'}<p class="mut">Sau khi tiền về, lượt hoặc VIP sẽ được cộng (thường trong vài giờ).</p><p style="text-align:right"><button class="pri" data-close>Đã chuyển</button></p>`)}
+async function loadOrders(){const s=await getDocs(query(collection(db,'dm_orders'),where('uid','==',me.uid))).catch(()=>null);const O=$('orders');if(!O||!s)return;
+  const arr=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(ts(b.at)||0)-(ts(a.at)||0));
+  O.innerHTML=arr.map(o=>`<div class="li"><div class="grow"><b>${o.type==='vip'?'VIP':o.type.slice(1)+' lượt'} · ${vnd(o.amount)}</b><br><span class="mut">Mã ${esc(o.code)} · ${ago(o.at)}</span></div>${o.status==='paid'?'<span class="ok">Đã cộng</span>':o.status==='rejected'?'<span class="bad">Không hợp lệ</span>':`<button class="sm" data-qr="${esc(o.code)}" data-amt="${o.amount}">Xem QR</button>`}</div>`).join('')||'<p class="mut">Chưa có đơn nào.</p>';
+  O.onclick=e=>{const b=e.target.closest('[data-qr]');if(b)showPay(b.dataset.qr,+b.dataset.amt)}}
+
+// ---------- my profile
+function renderMe(full){
+  $('ttl').textContent='Hồ sơ của tôi';
+  if(!full&&$('fMe'))return;
+  const p=myProf||{},v={...(myPriv||{}),phone:myContact?.phone||''};
+  const st=!myProf?'':p.status==='active'?'<p class="ok">✓ Hồ sơ đã được duyệt</p>':p.status==='rejected'?'<p class="bad">Hồ sơ chưa đạt. Vui lòng cập nhật ảnh xác minh rõ ràng và gửi lại.</p>':'<p class="mut">Hồ sơ đang chờ Bà Nguyệt duyệt.</p>';
+  view.innerHTML=`${isAdmin?'<p><a href="#admin"><button class="pri">Trang Bà Nguyệt (quản lý)</button></a></p>':''}${st}
+  <form id="fMe"><div class="card"><h3>Thông tin công khai</h3><p class="mut">Ai cũng thấy phần này.</p>
+    <label for="mAv">Ảnh đại diện</label><img id="avPrev" class="av lg" src="${esc(AV(p))}" alt=""><input id="mAv" type="file" accept="image/*">
+    <label for="mNick">Biệt danh</label><input id="mNick" required maxlength="30" value="${esc(p.nick||'')}" placeholder="VD: Anh Minh">
+    <div class="row2"><div><label for="mGender">Giới tính</label><select id="mGender" required>${opts(['Nam','Nữ'],p.gender,'— Chọn —')}</select></div><div><label for="mYear">Năm sinh</label><input id="mYear" type="number" inputmode="numeric" required min="1940" max="${new Date().getFullYear()-18}" value="${esc(p.birthYear||'')}"></div></div>
+    <label for="mCity">Tỉnh / thành phố đang sống</label><select id="mCity" required>${opts(CITIES,p.city,'— Chọn —')}</select>
+    <label for="mArea">Khu vực (phường/xã, không bắt buộc)</label><input id="mArea" maxlength="40" value="${esc(p.area||'')}" placeholder="VD: Cầu Giấy">
+    <label for="mSlogan">Câu giới thiệu ngắn</label><input id="mSlogan" required maxlength="120" value="${esc(p.slogan||'')}" placeholder="VD: Muốn tìm người cùng đi chậm mà chắc">
+  </div>
+  <div class="card"><h3>Thông tin riêng</h3><p class="mut">Chỉ hiện khi hai bạn đồng ý tìm hiểu.</p>
+    <label for="mName">Họ tên</label><input id="mName" required maxlength="60" value="${esc(v.name||'')}">
+    <label for="mPhone">Số điện thoại</label><input id="mPhone" type="tel" required value="${esc(v.phone||'')}"><p class="mut" style="margin:4px 0 0">Số điện thoại chỉ Bà Nguyệt xem để xác minh, không hiện cho người khác.</p>
+    <label for="mJob">Nghề nghiệp</label><input id="mJob" required maxlength="60" value="${esc(v.job||'')}">
+    <div class="row2"><div><label for="mMar">Tình trạng hôn nhân</label><select id="mMar" required>${opts(MARITAL,v.marital,'— Chọn —')}</select></div><div><label for="mKids">Con cái</label><input id="mKids" maxlength="60" value="${esc(v.kids||'')}" placeholder="VD: 1 bé gái, ở với mẹ"></div></div>
+    <label for="mBio">Giới thiệu thêm</label><textarea id="mBio" maxlength="1000">${esc(v.bio||'')}</textarea>
+  </div>
+  ${!myProf||p.status!=='active'?`<div class="card"><h3>Xác minh người thật</h3><p class="mut">Ảnh chỉ Bà Nguyệt xem, và được xoá ngay sau khi duyệt.</p>
+    <label for="kSelfie">Ảnh chân dung chụp rõ mặt</label><input id="kSelfie" type="file" accept="image/*" capture="user">
+    <label for="kId">Ảnh mặt trước CCCD</label><input id="kId" type="file" accept="image/*"></div>`:''}
+  <label style="display:flex;gap:10px;align-items:flex-start;font-weight:500"><input type="checkbox" id="mAgree" required style="width:22px;min-height:22px" ${myProf?'checked':''}> Tôi từ 18 tuổi trở lên, cam kết thông tin là thật và đồng ý điều khoản sử dụng của Duyên Mới.</label>
+  <p><button class="pri" type="submit" id="mSave">${myProf?'Lưu hồ sơ':'Gửi hồ sơ để duyệt'}</button> <span id="mMsg" class="mut"></span></p></form>`;
+  let av=null,sf=null,idI=null;
+  $('mAv').onchange=async e=>{const f=e.target.files[0];if(f){av=await shrink(f,200,.7);$('avPrev').src=av}};
+  $('kSelfie')&&($('kSelfie').onchange=async e=>{const f=e.target.files[0];if(f)sf=await shrink(f,900,.7)});
+  $('kId')&&($('kId').onchange=async e=>{const f=e.target.files[0];if(f)idI=await shrink(f,1000,.7)});
+  $('fMe').onsubmit=async e=>{e.preventDefault();const msg=$('mMsg');
+    const yr=+$('mYear').value;if(age(yr)<18){msg.textContent='Bạn phải từ 18 tuổi.';return}
+    if(!myProf&&(!sf||!idI)){msg.textContent='Cần ảnh chân dung và ảnh CCCD để xác minh.';return}
+    if(!myProf&&!av){msg.textContent='Hãy chọn ảnh đại diện.';return}
+    $('mSave').disabled=true;msg.textContent='Đang lưu…';
+    const pub={nick:$('mNick').value.trim(),gender:$('mGender').value,birthYear:yr,city:$('mCity').value,area:$('mArea').value.trim(),slogan:$('mSlogan').value.trim()};
+    if(av)pub.avatar=av;
+    const phone=$('mPhone').value.trim(),pri={name:$('mName').value.trim(),job:$('mJob').value.trim(),marital:$('mMar').value,kids:$('mKids').value.trim(),bio:$('mBio').value.trim()};
+    try{const b=writeBatch(db);
+      if(!myProf)b.set(doc(db,'dm_profiles',me.uid),{...pub,status:'pending',verified:false,createdAt:serverTimestamp()});
+      else{if(p.status==='rejected'&&sf&&idI)pub.status='pending';b.update(doc(db,'dm_profiles',me.uid),pub)}
+      b.set(doc(db,'dm_private',me.uid),pri);
+      b.set(doc(db,'dm_contact',me.uid),{phone});
+      if(sf&&idI)b.set(doc(db,'dm_kyc',me.uid),{selfie:sf,id:idI,at:serverTimestamp()});
+      await b.commit();msg.textContent=myProf?'Đã lưu.':'Đã gửi. Bà Nguyệt sẽ duyệt sớm.';
+    }catch(err){msg.textContent='';showErr(err)}$('mSave').disabled=false};
+}
+
+// ---------- admin (Bà Nguyệt)
+function renderAdmin(full){
+  $('ttl').textContent='Bà Nguyệt';
+  if(!isAdmin){view.innerHTML='<p class="mut" style="margin-top:20px">Chỉ quản lý mới vào được trang này.</p>';return}
+  if(!full&&$('admTabs'))return;
+  view.innerHTML=`<div class="tools" id="admTabs"><button class="sm pri" data-t="kyc">Hồ sơ chờ duyệt</button><button class="sm" data-t="ord">Đơn nạp</button><button class="sm" data-t="rep">Bài bị báo cáo</button><button class="sm" data-t="vip">VIP</button><button class="sm" data-t="cfg">Cài đặt</button></div><div id="adm"></div>`;
+  $('admTabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;$('admTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('pri',x===b));admTab(b.dataset.t)};
+  admTab('kyc');
+}
+async function admTab(t){
+  const A=$('adm');A.innerHTML='<p class="mut">Đang tải…</p>';
+  try{
+  if(t==='kyc'){
+    const s=await getDocs(query(collection(db,'dm_profiles'),where('status','==','pending'),limit(50)));
+    const rows=await Promise.all(s.docs.map(async d=>{const [k,v,c]=await Promise.all([getDoc(doc(db,'dm_kyc',d.id)),getDoc(doc(db,'dm_private',d.id)),getDoc(doc(db,'dm_contact',d.id))]);return {id:d.id,p:d.data(),k:k.exists()?k.data():{},v:{...(v.exists()?v.data():{}),phone:c.exists()?c.data().phone:''}}}));
+    A.innerHTML=rows.map(r=>`<div class="card"><div class="ph"><img class="av lg" src="${esc(AV(r.p))}" alt=""><div><b>${esc(r.p.nick)}</b><br><span class="mut">${esc(r.p.gender)} · ${age(r.p.birthYear)} tuổi · ${esc(r.p.city)}</span><br>“${esc(r.p.slogan)}”</div></div>
+      <div class="kv" style="margin-top:8px"><b>Tên</b><span>${esc(r.v.name)}</span><b>SĐT</b><span>${esc(r.v.phone)}</span><b>Nghề</b><span>${esc(r.v.job)}</span><b>Hôn nhân</b><span>${esc(r.v.marital)}</span></div>
+      <div class="row2" style="margin-top:8px">${r.k.selfie?`<img src="${esc(r.k.selfie)}" alt="Ảnh chân dung" style="width:100%;border-radius:10px">`:'<span class="bad">Thiếu ảnh chân dung</span>'}${r.k.id?`<img src="${esc(r.k.id)}" alt="Ảnh CCCD" style="width:100%;border-radius:10px">`:'<span class="bad">Thiếu ảnh CCCD</span>'}</div>
+      <p class="mut">Kiểm tra: mặt trong ảnh chân dung khớp CCCD, năm sinh khớp, từ 18 tuổi.</p>
+      <div class="tools"><button class="pri" data-ok="${esc(r.id)}">Duyệt</button><button data-no="${esc(r.id)}">Từ chối</button></div></div>`).join('')||'<p class="mut">Không có hồ sơ chờ duyệt.</p>';
+    A.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.ok||b.dataset.no;if(!id)return;b.disabled=true;
+      const w=writeBatch(db);w.update(doc(db,'dm_profiles',id),b.dataset.ok?{status:'active',verified:true}:{status:'rejected'});w.delete(doc(db,'dm_kyc',id));
+      try{await w.commit();b.closest('.card').remove()}catch(err){showErr(err)}};
+  }
+  if(t==='ord'){
+    const s=await getDocs(query(collection(db,'dm_orders'),where('status','==','pending'),limit(100)));
+    const arr=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(ts(a.at)||0)-(ts(b.at)||0));
+    A.innerHTML='<p class="mut">So nội dung chuyển khoản trong app ngân hàng với mã đơn. Đúng thì bấm Đã nhận tiền.</p>'+(arr.map(o=>{const p=profOf(o.uid)||{nick:o.uid.slice(0,6)};return `<div class="li"><div class="grow"><b>${esc(o.code)}</b> · ${vnd(o.amount)}<br><span class="mut">${esc(p.nick)} · ${o.type==='vip'?'VIP':o.type.slice(1)+' lượt'} · ${ago(o.at)}</span></div><button class="sm pri" data-pay="${esc(o.id)}">Đã nhận tiền</button><button class="sm" data-rej="${esc(o.id)}">Huỷ</button></div>`}).join('')||'<p class="mut">Không có đơn chờ.</p>');
+    A.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const o=arr.find(x=>x.id===(b.dataset.pay||b.dataset.rej));if(!o)return;b.disabled=true;
+      const w=writeBatch(db);
+      if(b.dataset.rej)w.update(doc(db,'dm_orders',o.id),{status:'rejected'});
+      else{w.update(doc(db,'dm_orders',o.id),{status:'paid'});
+        if(o.type==='vip'){const cur=ts(profOf(o.uid)?.vipUntil),base=cur&&cur>new Date()?cur:new Date();const until=new Date(base);until.setMonth(until.getMonth()+(+cfg.vipMonths||6));w.update(doc(db,'dm_profiles',o.uid),{vipUntil:Timestamp.fromDate(until)})}
+        else w.set(doc(db,'dm_wallets',o.uid),{credits:increment(+o.type.slice(1))},{merge:true})}
+      try{await w.commit();b.closest('.li').remove()}catch(err){showErr(err)}};
+  }
+  if(t==='rep'){
+    const s=await getDocs(query(collection(db,'dm_posts'),orderBy('at','desc'),limit(200)));
+    const arr=s.docs.map(d=>({id:d.id,...d.data()})).filter(p=>Object.keys(p.reports||{}).length>=1).sort((a,b)=>Object.keys(b.reports).length-Object.keys(a.reports).length);
+    A.innerHTML=arr.map(p=>{const a=profOf(p.uid)||{nick:'?'};return `<div class="card"><b>${esc(a.nick)}</b> · <span class="bad">${Object.keys(p.reports).length} báo cáo</span><p style="white-space:pre-wrap">${esc(p.text||'')}</p>${p.img?`<img src="${esc(p.img)}" alt="" style="max-width:100%;border-radius:10px">`:''}<div class="tools"><button data-keep="${esc(p.id)}">Giữ bài (xoá báo cáo)</button><button class="pri" data-del="${esc(p.id)}">Xoá bài</button><button data-ban="${esc(p.uid)}">Khoá người đăng</button></div></div>`}).join('')||'<p class="mut">Không có bài bị báo cáo.</p>';
+    A.onclick=async e=>{const b=e.target.closest('button');if(!b)return;b.disabled=true;try{
+      if(b.dataset.keep)await updateDoc(doc(db,'dm_posts',b.dataset.keep),{reports:{}});
+      if(b.dataset.del)await deleteDoc(doc(db,'dm_posts',b.dataset.del));
+      if(b.dataset.ban)await updateDoc(doc(db,'dm_profiles',b.dataset.ban),{status:'banned'});
+      b.closest('.card').style.opacity=.4}catch(err){showErr(err)}};
+  }
+  if(t==='vip'){
+    const list=[...profs.entries()].filter(([,p])=>isVip(p));
+    A.innerHTML=`<p class="mut">Khi khách đăng ký VIP, liên hệ xác minh thu nhập trước khi bấm "Đã nhận tiền" ở tab Đơn nạp. Danh sách VIP hiện tại:</p>`+(list.map(([u,p])=>`<div class="li"><img class="av" src="${esc(AV(p))}" alt=""><div class="grow"><b>${esc(p.nick)}</b><br><span class="mut">Đến ${ts(p.vipUntil).toLocaleDateString('vi-VN')}</span></div><button class="sm" data-off="${esc(u)}">Huỷ VIP</button></div>`).join('')||'<p class="mut">Chưa có thành viên VIP.</p>');
+    A.onclick=async e=>{const b=e.target.closest('[data-off]');if(!b)return;try{await updateDoc(doc(db,'dm_profiles',b.dataset.off),{vipUntil:deleteField()});b.closest('.li').remove()}catch(err){showErr(err)}};
+  }
+  if(t==='cfg'){
+    const n=(id,l,v)=>`<div><label for="${id}">${l}</label><input id="${id}" type="number" min="0" value="${esc(v)}"></div>`;
+    A.innerHTML=`<div class="card"><div class="row2">${n('c1','Giá 1 lượt',cfg.price1)}${n('c3','Giá 3 lượt',cfg.price3)}${n('c5','Giá 5 lượt',cfg.price5)}${n('cv','Giá VIP',cfg.vipPrice)}${n('cm','VIP bao nhiêu tháng',cfg.vipMonths)}</div>
+    <h3 style="margin-top:12px">Tài khoản nhận tiền</h3><label for="cb">Ngân hàng</label><select id="cb">${bankOpts(cfg.bin)}</select>
+    <div class="row2"><div><label for="ca">Số tài khoản</label><input id="ca" value="${esc(cfg.acc)}"></div><div><label for="ch">Chủ tài khoản</label><input id="ch" value="${esc(cfg.holder)}"></div></div>
+    <p><button class="pri" id="cSave">Lưu</button> <span class="mut" id="cMsg"></span></p></div>`;
+    $('cSave').onclick=async()=>{const v=i=>Math.max(0,+$(i).value||0);try{await setDoc(doc(db,'dm_config','main'),{price1:v('c1'),price3:v('c3'),price5:v('c5'),vipPrice:v('cv'),vipMonths:v('cm')||6,bin:$('cb').value,acc:$('ca').value.replace(/\s/g,''),holder:$('ch').value.trim().toUpperCase()});$('cMsg').textContent='Đã lưu.'}catch(err){showErr(err)}};
+  }
+  }catch(err){A.innerHTML='';showErr(err)}
+}
+</script>
+</body>
+</html>
